@@ -81,6 +81,14 @@ export class WorkoutCreate {
     )!;
   }
 
+  getImgPath(assetId: string): string {
+    if (["dead-hang", "stair-climber", "incline-treadmill-walk", "handstand-hold"].includes(assetId)) {
+      return 'exercises/' + assetId + '/' + assetId + '-main.webp'
+    } else {
+      return 'exercises/' + assetId + '/' + assetId + '-start.webp'
+    }
+  }
+
   saveWorkout(): void {
     if (this.workoutForm.invalid) {
       this.workoutForm.markAllAsTouched();

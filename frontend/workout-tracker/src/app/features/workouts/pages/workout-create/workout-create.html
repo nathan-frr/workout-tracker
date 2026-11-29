@@ -2,21 +2,26 @@
     <h1>New workout</h1>
 
   <form [formGroup]="workoutForm">
-    <input type="string" placeholder="Title" formControlName="title"/>
+    <input type="string" placeholder="Title*" formControlName="title"/>
     <input type="date" formControlName="workoutDate"/>
     <input type="number" placeholder="Duration (min)" formControlName="durationInMinutes"/>
     <input type="string" placeholder="Location" formControlName="location"/>
     <div class="workout-type-selector">
         @for (type of workoutTypes; track type) {
             <button
-            type="button"
-            [class.selected]="workoutForm.controls.workoutType.value === type"
-            (click)="selectWorkoutType(type)"
+                type="button"
+                [class.selected]="workoutForm.controls.workoutType.value === type"
+                (click)="selectWorkoutType(type)"
             >
             {{ type }}
             </button>
         }
     </div>
+
+    <button class="button-primary" type="button">
+        <span aria-hidden="true">+</span>
+        Add exercise
+    </button>
     
     <input
         type="search"
@@ -36,10 +41,16 @@
         <ul class="exercise-list__items">
         @for (exercise of filteredExercises(); track exercise.id) {
             <li class="exercise-card">
+                @if (exercise.mediaUrl) {
+                    <img class="exercise-card__image" [src]="exercise.mediaUrl" [alt]="exercise.name" />
+                } @else if (exercise.assetId) {
+                    <img class="exercise-card__image" [src]="getImgPath(exercise.assetId)"/>
+                } @else {
+                    <div class="exercise-card__placeholder" aria-hidden="true">+</div>
+                }
                 <span class="exercise-card__name">{{ exercise.name }}</span>
                 <button class="exercise-editor__add-set" type="button" (click)="addExercise(exercise)">
                     <span aria-hidden="true">+</span>
-                    Add exercise
                 </button>
             </li>
         }

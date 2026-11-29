@@ -81,8 +81,7 @@ h1 {
 }
 
 .exercise-list__items {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	display: table-row;
 	gap: 0.75rem;
 	padding: 0;
 	margin: 0;
@@ -95,11 +94,20 @@ h1 {
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	padding: 0.75rem 0.85rem 0.75rem 1rem;
+	padding: 1rem;
+	margin: 1rem;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-md);
 	background: var(--color-surface);
 	box-shadow: var(--shadow-card);
+}
+
+.exercise-card__image,
+.exercise-card__placeholder {
+	width: 4rem;
+	height: 4rem;
+	flex: 0 0 4rem;
+	border-radius: var(--radius-sm);
 }
 
 .exercise-card__name {
@@ -180,11 +188,6 @@ workout-exercise-editor {
 
 	.workout-create__actions button {
 		width: 100%;
-	}
-
-	.exercise-card {
-		align-items: stretch;
-		flex-direction: column;
 	}
 
 	.exercise-editor__add-set {
