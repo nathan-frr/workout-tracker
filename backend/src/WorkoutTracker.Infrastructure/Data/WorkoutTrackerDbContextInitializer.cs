@@ -5,18 +5,12 @@ using WorkoutTracker.Domain.Entities;
 
 namespace WorkoutTracker.Infrastructure.Data;
 
-public class WorkoutTrackerDbContextInitializer
+public class WorkoutTrackerDbContextInitializer(
+    ILogger<WorkoutTrackerDbContextInitializer> logger,
+    WorkoutTrackerDbContext context)
 {
-    private readonly ILogger<WorkoutTrackerDbContextInitializer> _logger;
-    private readonly WorkoutTrackerDbContext _context;
-
-    public WorkoutTrackerDbContextInitializer(
-        ILogger<WorkoutTrackerDbContextInitializer> logger,
-        WorkoutTrackerDbContext context)
-    {
-        _logger = logger;
-        _context = context;
-    }
+    private readonly ILogger<WorkoutTrackerDbContextInitializer> _logger = logger;
+    private readonly WorkoutTrackerDbContext _context = context;
 
     public async Task InitializeAsync()
     {
@@ -54,13 +48,13 @@ public class WorkoutTrackerDbContextInitializer
     private async Task TrySeedAsync()
     {
         // Seed built-in exercises if they don't already exist.
-        var existingExerciseNames = await _context.Exercises
-            .Where(e => e.IsBuiltIn)
+        var existingExerciseAssetIds = await _context.Exercises
+            .Where(e => e.IsBuiltIn && !e.IsDeleted)
             .Select(e => e.AssetId)
             .ToHashSetAsync();
 
         var missingExercises = ExercisesList.BuiltInExercises
-            .Where(e => !existingExerciseNames.Contains(e.AssetId))
+            .Where(e => !existingExerciseAssetIds.Contains(e.AssetId))
             .ToArray();
 
         if (missingExercises.Length > 0)
@@ -73,27 +67,52 @@ public class WorkoutTrackerDbContextInitializer
         if (!await _context.MuscleGroups.AnyAsync())
         {
             _context.MuscleGroups.AddRange(
+                new MuscleGroup { Name = "Abductors" },
+                new MuscleGroup { Name = "Adductors" },
+                new MuscleGroup { Name = "Abs" },
+                new MuscleGroup { Name = "Biceps" },
+                new MuscleGroup { Name = "Calves" },
+                new MuscleGroup { Name = "Cardio" },
                 new MuscleGroup { Name = "Chest" },
-                new MuscleGroup { Name = "Back" },
-                new MuscleGroup { Name = "Legs" },
+                new MuscleGroup { Name = "Forearms" },
+                new MuscleGroup { Name = "Full Body" },
+                new MuscleGroup { Name = "Glutes" },
+                new MuscleGroup { Name = "Hamstrings" },
+                new MuscleGroup { Name = "Lats" },
+                new MuscleGroup { Name = "Lower Back" },
+                new MuscleGroup { Name = "Neck" },
+                new MuscleGroup { Name = "Quadriceps" },
                 new MuscleGroup { Name = "Shoulders" },
-                new MuscleGroup { Name = "Arms" },
-                new MuscleGroup { Name = "Core" });
+                new MuscleGroup { Name = "Traps" },
+                new MuscleGroup { Name = "Triceps" },
+                new MuscleGroup { Name = "Upper Back" });
 
             await _context.SaveChangesAsync();
         }
 
-        if (!await _context.ExerciseMuscleGroups.AnyAsync())
-        {
-            var muscleGroups = await _context.MuscleGroups.ToDictionaryAsync(g => g.Name);
-            var exercises = await _context.Exercises
-                .Where(e => e.IsBuiltIn)
-                .ToDictionaryAsync(e => e.AssetId!);
+        var populatedExercises = await _context.Exercises
+            .Where(e => e.IsBuiltIn && !e.IsDeleted)
+            .ToDictionaryAsync(e => e.AssetId!);
 
-            exercises["bench-press"].MuscleGroups.Add(new ExerciseMuscleGroup
+        var populatedMuscleGroups = await _context.MuscleGroups
+            .ToDictionaryAsync(g => g.Name);
+
+        var existingMuscleGroupAssignments = await _context.ExerciseMuscleGroups
+            .ToDictionaryAsync(a => (a.ExerciseId, a.MuscleGroupId));
+
+        var missingMuscleGroupAssignments = ExercisesList.MuscleGroupAssignments
+            .Where(a => !existingMuscleGroupAssignments.ContainsKey((populatedExercises[a.ExerciseAssetId].Id, populatedMuscleGroups[a.MuscleGroupName].Id)))
+            .Select(a => new ExerciseMuscleGroup
             {
-                MuscleGroup = muscleGroups["Chest"]
-            });
+                ExerciseId = populatedExercises[a.ExerciseAssetId].Id,
+                MuscleGroupId = populatedMuscleGroups[a.MuscleGroupName].Id,
+                Role = a.Role
+            })
+            .ToArray();
+
+        if (missingMuscleGroupAssignments.Length > 0)
+        {
+            _context.ExerciseMuscleGroups.AddRange(missingMuscleGroupAssignments);
 
             await _context.SaveChangesAsync();
         }
