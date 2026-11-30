@@ -5,6 +5,7 @@ import { EquipmentType } from '../../models/equipment-type';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Exercise } from '../../models/exercise.model';
 
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule],
@@ -16,7 +17,7 @@ export class ExerciseBrowser implements OnInit {
   // variant = input.required<'library' | 'workout-creation'>();
   variant = signal('workout-creation');
   viewDetails = output();
-  addExercise = output();
+  addExercise = output<Exercise>();
 
   exercisesStore = inject(ExercisesStore);
   

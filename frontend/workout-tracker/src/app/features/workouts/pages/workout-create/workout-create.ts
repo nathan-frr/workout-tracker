@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule, FormArray } from '@angular/forms';
 import { ExercisesStore } from '../../../exercises/data-access/exercises.store';
 import { WorkoutExerciseEditor } from '../workout-exercise-editor/workout-exercise-editor';
@@ -9,9 +9,10 @@ import { CreateWorkoutRequest } from '../../models/create-workout-request.model'
 import { SetForm, WorkoutExerciseForm, WorkoutForm } from '../../models/workout-form';
 import { WorkoutsStore } from '../../data-access/workouts.store';
 import { Router } from '@angular/router';
+import { ExerciseBrowser } from '../../../exercises/pages/exercise-browser/exercise-browser';
 
 @Component({
-  imports: [ReactiveFormsModule, WorkoutExerciseEditor],
+  imports: [ReactiveFormsModule, WorkoutExerciseEditor, ExerciseBrowser],
   selector: 'workout-create',
   styleUrl: './workout-create.scss',
   templateUrl: './workout-create.html',
@@ -27,6 +28,8 @@ export class WorkoutCreate {
   readonly fetchedExercises = this.exercisesStore.exercises;
   readonly loading = this.exercisesStore.loading;
   readonly error = this.exercisesStore.error;
+
+  readonly exerciseDialog = viewChild.required<ElementRef<HTMLDialogElement>>('exerciseDialog');
   
   workoutTypes = Object.values(WorkoutType);
 
@@ -39,16 +42,6 @@ export class WorkoutCreate {
     notes: this.fb.control<string | null>(null),
     startedAtTime: this.fb.control<string | null>(null),
     exercises: new FormArray<WorkoutExerciseForm>([], Validators.required)
-  });
-
-  searchTerm = signal('');
-
-  filteredExercises = computed(() => {
-    const query = this.searchTerm().toLowerCase();
-
-    return query.length ? this.fetchedExercises().filter(e =>
-      e.name.toLowerCase().includes(query)
-    ) : [];
   });
 
   ngOnInit(): void {
@@ -65,6 +58,15 @@ export class WorkoutCreate {
     this.exercises.push(exerciseForm);
   }
 
+  openModal() {
+    this.exerciseDialog().nativeElement.showModal();
+  }
+
+  onExerciseSelected(exercise: Exercise) {
+    this.addExercise(exercise);
+    this.exerciseDialog().nativeElement.close();
+  }
+
   selectWorkoutType(type: WorkoutType): void {
     this.workoutForm.controls.workoutType.setValue(type);
   }
@@ -79,14 +81,6 @@ export class WorkoutCreate {
     return this.fetchedExercises().find(
       exercise => exercise.id === id
     )!;
-  }
-
-  getImgPath(assetId: string): string {
-    if (["dead-hang", "stair-climber", "incline-treadmill-walk", "handstand-hold"].includes(assetId)) {
-      return 'exercises/' + assetId + '/' + assetId + '-main.webp'
-    } else {
-      return 'exercises/' + assetId + '/' + assetId + '-start.webp'
-    }
   }
 
   saveWorkout(): void {
