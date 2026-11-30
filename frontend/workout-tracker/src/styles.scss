@@ -17,6 +17,7 @@
   /* Surfaces */
   --color-bg: #f7f9f5;
   --color-surface: #ffffff;
+  --mat-select-panel-background-color: var(--color-surface);
   --color-surface-subtle: #eef2ea;
   --color-surface-selected: #e8efe1;
   --color-border: #dce3d8;
@@ -83,6 +84,7 @@
 
   --color-bg: #151b17;
   --color-surface: #202922;
+  --mat-select-panel-background-color: var(--color-surface);
   --color-surface-subtle: #29362c;
   --color-surface-selected: #344735;
   --color-border: #3a493d;

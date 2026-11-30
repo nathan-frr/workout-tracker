@@ -7,6 +7,7 @@ import { WorkoutCreate } from './features/workouts/pages/workout-create/workout-
 import { authGuard } from './shared/auth/auth.guard';
 import { LoginScreen } from './features/login/login-screen';
 import { RegisterScreen } from './features/register/register-screen';
+import { ExerciseBrowser } from './features/exercises/pages/exercise-browser/exercise-browser';
 
 export const routes: Routes = [
 	{
@@ -24,7 +25,7 @@ export const routes: Routes = [
 	},
 	{
 		path: 'exercises',
-		component: ExerciseListComponent,
+		component: ExerciseBrowser,
     	canActivate: [authGuard]
 	},
 	{
