@@ -14,8 +14,7 @@ import { Exercise } from '../../models/exercise.model';
   templateUrl: './exercise-browser.html',
 })
 export class ExerciseBrowser implements OnInit {
-  // variant = input.required<'library' | 'workout-creation'>();
-  variant = signal('workout-creation');
+  variant = input.required<'library' | 'workout-creation'>();
   viewDetails = output();
   addExercise = output<Exercise>();
 

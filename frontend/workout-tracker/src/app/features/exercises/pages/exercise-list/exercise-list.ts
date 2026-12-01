@@ -1,22 +1,12 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { ExercisesStore } from '../../data-access/exercises.store';
+import { Component } from '@angular/core';
+import { ExerciseBrowser } from '../exercise-browser/exercise-browser';
 
 @Component({
   selector: 'exercise-list',
-  imports: [],
+  imports: [ExerciseBrowser],
   templateUrl: './exercise-list.html',
   styleUrl: './exercise-list.scss',
 })
-export class ExerciseListComponent implements OnInit {
-  exercisesStore = inject(ExercisesStore);
-  
-  readonly exercises = this.exercisesStore.exercises;
-  readonly loading = this.exercisesStore.loading;
-  readonly error = this.exercisesStore.error;
-
-  ngOnInit(): void {
-    this.exercisesStore.loadExercises();
-  }
-
+export class ExerciseListComponent {
   constructor() {}
 }

@@ -25,7 +25,7 @@ export const routes: Routes = [
 	},
 	{
 		path: 'exercises',
-		component: ExerciseBrowser,
+		component: ExerciseListComponent,
     	canActivate: [authGuard]
 	},
 	{

@@ -1,36 +1,4 @@
 <section class="exercise-list" aria-labelledby="exercise-list-heading">
-  <div class="exercise-list__filters" role="group" aria-label="Filter exercises">
-    <label class="exercise-list__search-field" for="exercise-search">
-      <span class="exercise-list__filter-label">Search exercises</span>
-      <input
-        #searchInput
-        id="exercise-search"
-        class="exercise-list__search-input"
-        type="search"
-        placeholder="Search by name..."
-        [value]="muscleGroupSearch()"
-        (input)="muscleGroupSearch.set(searchInput.value)"
-      />
-    </label>
-
-    <mat-form-field>
-      <mat-label>Equipment</mat-label>
-      <mat-select [formControl]="selectedEquipments" multiple>
-        @for (equipmentType of equipmentTypes; track equipmentType) {
-          <mat-option [value]="equipmentType">{{ equipmentType }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-
-    <mat-form-field>
-      <mat-label>Muscle group</mat-label>
-      <mat-select [formControl]="selectedMuscleGroups" multiple>
-        @for (muscleGroup of muscleGroups; track muscleGroup) {
-          <mat-option [value]="muscleGroup">{{ muscleGroup }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-  </div>
 
   @if (loading()) {
     <p class="exercise-list__status">Loading exercises...</p>
@@ -40,6 +8,40 @@
   } @else if (filteredExercises().length === 0) {
     <p class="exercise-list__status">No exercises found.</p>
   } @else {
+    
+    <div class="exercise-list__filters" role="group" aria-label="Filter exercises">
+      <label class="exercise-list__search-field" for="exercise-search">
+        <span class="exercise-list__filter-label">Search exercises</span>
+        <input
+          #searchInput
+          id="exercise-search"
+          class="exercise-list__search-input"
+          type="search"
+          placeholder="Search by name..."
+          [value]="muscleGroupSearch()"
+          (input)="muscleGroupSearch.set(searchInput.value)"
+        />
+      </label>
+
+      <mat-form-field>
+        <mat-label>Equipment</mat-label>
+        <mat-select [formControl]="selectedEquipments" multiple>
+          @for (equipmentType of equipmentTypes; track equipmentType) {
+            <mat-option [value]="equipmentType">{{ equipmentType }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Muscle group</mat-label>
+        <mat-select [formControl]="selectedMuscleGroups" multiple>
+          @for (muscleGroup of muscleGroups; track muscleGroup) {
+            <mat-option [value]="muscleGroup">{{ muscleGroup }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+    
     <ul class="exercise-list__items">
       @for (exercise of filteredExercises(); track exercise.id) {
         <li class="exercise-card">
