@@ -8,12 +8,13 @@
 
           @for (metric of metrics; track metric) {
             <div class="metric-field">
-              <label [for]="'set-' + i + '-' + metric">{{ metric }}</label>
+              <label [for]="'set-' + (i + 1) + '-' + metric">{{ metric }}</label>
               <input
-                [id]="'set-' + i + '-' + metric"
+                [id]="'set-' + (i + 1) + '-' + metric"
                 type="number"
                 [formControlName]="metric"
                 min="0"
+                (wheel)="$event.preventDefault()"
               />
             </div>
           }
