@@ -1,0 +1,12 @@
+<section class="profile-screen" aria-labelledby="profile-screen-heading">
+  <div class="profile-screen__header">
+    <p class="profile-screen__eyebrow">Your profile</p>
+    @if (currentUser(); as user) {
+      <h1 id="profile-screen-heading">Welcome {{ user.firstName }}</h1>
+    }
+  </div>
+
+  <button class="app-navigation__logout" type="button" (click)="logout()">
+    Log out
+  </button>
+</section>

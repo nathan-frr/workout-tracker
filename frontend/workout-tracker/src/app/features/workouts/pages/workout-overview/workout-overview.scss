@@ -25,11 +25,6 @@ h1 {
 	line-height: 1.1;
 }
 
-.workout-list__intro {
-	margin: 0.5rem 0 0;
-	color: var(--color-text-secondary);
-}
-
 .workout-list__actions {
 	display: flex;
 	justify-content: flex-end;
@@ -161,11 +156,6 @@ h1 {
 }
 
 @media (max-width: 30rem) {
-	:host {
-		padding-right: 1rem;
-		padding-left: 1rem;
-	}
-
 	.workout-card__header {
 		flex-direction: column;
 	}
