@@ -52,5 +52,17 @@ public sealed class WorkoutsController(IWorkoutsService workoutService) : Contro
             return ValidationProblem(detail: exception.Message);
         }
     }
+
+    [HttpDelete("{id:guid}")]
+    [Authorize]
+    public async Task<IActionResult> DeleteById(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        var userId = UserHelper.GetUserId(User);
+        var deleted = await workoutService.DeleteById(id, userId, cancellationToken);
+
+        return deleted ? NoContent() : NotFound();
+    }
 }
 

@@ -70,6 +70,27 @@ public sealed class WorkoutsService(IApplicationDbContext context) : IWorkoutsSe
             .SingleOrDefaultAsync(cancellationToken);
     }
 
+    public async Task<bool> DeleteById(
+    Guid id,
+    Guid userId,
+    CancellationToken cancellationToken)
+    {
+        var session = await context.WorkoutSessions
+            .Where(workout => workout.Id == id && workout.UserId == userId)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (session == null)
+        {
+            return false;
+        }
+        else
+        {
+            context.WorkoutSessions.Remove(session);
+            await context.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+    }
+
     public async Task<WorkoutResponse> Create(
         CreateWorkoutRequest request,
         Guid userId,

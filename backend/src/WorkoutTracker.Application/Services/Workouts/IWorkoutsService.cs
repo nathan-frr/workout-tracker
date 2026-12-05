@@ -16,4 +16,9 @@ public interface IWorkoutsService
         CreateWorkoutRequest request,
         Guid userId,
         CancellationToken cancellationToken);
+
+    Task<bool> DeleteById(
+        Guid id,
+        Guid userId,
+        CancellationToken cancellationToken);
 }
