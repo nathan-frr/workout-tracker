@@ -19,13 +19,37 @@
       @for (workout of workouts(); track workout.id) {
         <li class="workout-card">
           <div class="workout-card__header">
-            <div>
-              <p class="workout-card__date">{{ workout.workoutDate }}</p>
-              <h2 class="workout-card__title">{{ workout.title }}</h2>
+            <div class="workout-card__heading">
+              <div>
+                <p class="workout-card__date">{{ workout.workoutDate }}</p>
+                <h2 class="workout-card__title">{{ workout.title }}</h2>
+              </div>
+              @if (workout.workoutType) {
+                <span class="workout-card__type">{{ workout.workoutType }}</span>
+              }
             </div>
-            @if (workout.workoutType) {
-              <span class="workout-card__type">{{ workout.workoutType }}</span>
-            }
+            <button
+              class="workout-card__delete"
+              type="button"
+              aria-label="Delete {{ workout.title }}"
+              (click)="openConfirmationModal(workout.id)"
+            >
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2" />
+                <path d="m19 6-1 14H6L5 6" />
+                <path d="M10 11v5M14 11v5" />
+              </svg>
+            </button>
           </div>
 
           <div class="workout-card__meta">
@@ -69,5 +93,37 @@
         </li>
       }
     </ul>
-    }
+  }
+
+  <dialog
+    class="confirmation-dialog"
+    #confirmationDialog
+    aria-labelledby="confirmation-dialog-title"
+    aria-describedby="confirmation-dialog-description"
+  >
+    <div class="confirmation-dialog__content">
+      <p class="confirmation-dialog__eyebrow">Delete workout</p>
+      <h2 id="confirmation-dialog-title">Delete this workout?</h2>
+      <p id="confirmation-dialog-description">
+        This will permanently delete the workout, including its exercises and sets. This action cannot be undone.
+      </p>
+      <div class="confirmation-dialog__actions">
+        <button
+          class="confirmation-dialog__cancel"
+          type="button"
+          (click)="confirmationDialog.close()"
+        >
+          Cancel
+        </button>
+        <button
+          class="confirmation-dialog__confirm"
+          type="button"
+          (click)="deleteWorkout(selectedWorkoutId)"
+        >
+          Delete workout
+        </button>
+      </div>
+    </div>
+  </dialog>
+
 </section>

@@ -84,7 +84,7 @@ describe('WorkoutService', () => {
     request.flush(response);
   });
 
-    it('should get workouts from the API', () => {
+  it('should get one workout from the API', () => {
     const response = {
         id: 'workout-id',
         userId: 'user-id',

@@ -76,6 +76,45 @@ h1 {
 	gap: 1rem;
 }
 
+.workout-card__heading {
+	display: flex;
+	flex: 1;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.workout-card__delete {
+	display: grid;
+	width: var(--control-height);
+	min-width: var(--control-height);
+	min-height: var(--control-height);
+	place-items: center;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--radius-md);
+	background: transparent;
+	color: var(--color-text-muted);
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.workout-card__delete svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.workout-card__delete:hover {
+	border-color: color-mix(in srgb, var(--color-error) 24%, transparent);
+	background: var(--color-error-bg);
+	color: var(--color-error);
+}
+
+.workout-card__delete:active {
+	background: color-mix(in srgb, var(--color-error-bg) 80%, var(--color-error));
+}
+
 .workout-card__date {
 	margin: 0 0 0.3rem;
 	color: var(--color-text-muted);
@@ -100,6 +139,7 @@ h1 {
 	font-size: 0.75rem;
 	font-weight: 700;
 	white-space: nowrap;
+	margin: 0.5rem 0;
 }
 
 .workout-card__meta {
@@ -155,8 +195,98 @@ h1 {
 	font-weight: 700;
 }
 
+.confirmation-dialog {
+	box-sizing: border-box;
+	width: min(28rem, calc(100vw - 2rem));
+	max-width: calc(100vw - 2rem);
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-xl);
+	background: var(--color-surface);
+	color: var(--color-text);
+	box-shadow: var(--shadow-dialog);
+}
+
+.confirmation-dialog::backdrop {
+	background: var(--color-overlay);
+	backdrop-filter: blur(2px);
+}
+
+.confirmation-dialog__content {
+	padding: clamp(1.25rem, 5vw, 1.75rem);
+}
+
+.confirmation-dialog__eyebrow {
+	margin: 0 0 0.4rem;
+	color: var(--color-error);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.confirmation-dialog__content h2 {
+	margin: 0;
+	color: var(--color-text);
+	font-size: 1.3rem;
+	line-height: 1.25;
+}
+
+.confirmation-dialog__content > p:not(.confirmation-dialog__eyebrow) {
+	margin: 0.75rem 0 1.5rem;
+	color: var(--color-text-secondary);
+	line-height: 1.55;
+}
+
+.confirmation-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.75rem;
+}
+
+.confirmation-dialog__cancel,
+.confirmation-dialog__confirm {
+	min-height: var(--control-height);
+	padding: 0 1rem;
+	border-radius: var(--radius-md);
+	cursor: pointer;
+	font-weight: 700;
+	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.confirmation-dialog__cancel {
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface);
+	color: var(--color-text-secondary);
+}
+
+.confirmation-dialog__cancel:hover {
+	border-color: var(--color-primary);
+	background: var(--color-primary-soft);
+	color: var(--color-primary-soft-text);
+}
+
+.confirmation-dialog__confirm {
+	border: 1px solid var(--color-error);
+	background: var(--color-error);
+	color: var(--color-text-inverse);
+}
+
+.confirmation-dialog__confirm:hover {
+	filter: brightness(0.92);
+}
+
 @media (max-width: 30rem) {
-	.workout-card__header {
+	.workout-card__heading {
 		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.confirmation-dialog__actions {
+		flex-direction: column-reverse;
+	}
+
+	.workout-card__type {
+		margin: 0;
 	}
 }

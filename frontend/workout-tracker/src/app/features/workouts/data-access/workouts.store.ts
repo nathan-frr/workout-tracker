@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { finalize, Observable, tap } from 'rxjs';
+import { finalize, Observable, retry, tap } from 'rxjs';
 import { WorkoutService } from './workouts-api.service';
 import { WorkoutSession } from '../models/workout-session.model';
 import { CreateWorkoutRequest } from '../models/create-workout-request.model';
@@ -15,7 +15,6 @@ export class WorkoutsStore {
   private _error = signal<string | null>(null);
   private _loaded = signal(false);
 
-  // Public read-only state
   workouts = this._workouts.asReadonly();
   loading = this._loading.asReadonly();
   error = this._error.asReadonly();
@@ -55,5 +54,15 @@ export class WorkoutsStore {
             this._workouts.update(current => [...current, exercise]);
         })
     );
-    }
+  }
+
+  deleteWorkout(id: string): Observable<void> {
+    return this.api.deleteWorkout(id).pipe(
+      tap(() => {
+        this._workouts.update(current =>
+          current.filter(workout => workout.id !== id)
+        );
+      })
+    );
+  }
 }

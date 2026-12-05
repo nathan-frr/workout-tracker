@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, viewChild } from '@angular/core';
 import { WorkoutsStore } from '../../data-access/workouts.store';
 import { Router } from '@angular/router';
 
@@ -16,6 +16,10 @@ export class WorkoutOverview implements OnInit {
   readonly loading = this.workoutsStore.loading;
   readonly error = this.workoutsStore.error;
 
+  readonly confirmationDialog = viewChild.required<ElementRef<HTMLDialogElement>>('confirmationDialog');
+
+  selectedWorkoutId = '';
+
   ngOnInit(): void {
     this.workoutsStore.loadWorkouts();
   }
@@ -24,5 +28,23 @@ export class WorkoutOverview implements OnInit {
 
   createWorkout(): void {
     this.router.navigate(['/workouts/new']);
+  }
+
+  openConfirmationModal(id: string): void {
+    this.selectedWorkoutId = id;
+    this.confirmationDialog().nativeElement.showModal();
+  }
+
+  deleteWorkout(id: string): void {
+    this.workoutsStore.deleteWorkout(id).subscribe({
+      next: () => {
+        this.confirmationDialog().nativeElement.close();
+        console.log("Workout deleted")
+
+      },
+      error: (e) => {
+        console.log("Error", e)
+      }
+    })
   }
 }

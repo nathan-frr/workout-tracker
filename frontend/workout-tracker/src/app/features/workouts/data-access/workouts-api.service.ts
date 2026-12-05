@@ -19,4 +19,8 @@ export class WorkoutService {
   createWorkout(request: CreateWorkoutRequest): Observable<WorkoutSession> {
     return this.http.post<WorkoutSession>('/api/workouts', request);
   }
+
+  deleteWorkout(id: string): Observable<void> {
+    return this.http.delete<void>(`/api/workouts/${id}`);
+  }
 }
