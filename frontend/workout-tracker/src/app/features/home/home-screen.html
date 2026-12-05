@@ -1,12 +1,73 @@
 <main class="home-screen">
-  <header class="home-screen__header">
-    <h1>WorkoutTracker</h1>
-  </header>
-
   <section class="home-screen__content" aria-labelledby="welcome-heading">
-    <h2 id="welcome-heading">Welcome to the workout tracker</h2>
-    <exercise-list></exercise-list>
-    <workout-create></workout-create>
+    <h2 class="home-screen__welcome" id="welcome-heading">Welcome to the workout tracker</h2>
+
+    @if (loading()) {
+      <p class="home-screen__status">Loading workouts...</p>
+    } @else if (error(); as message) {
+      <p class="home-screen__status" role="alert">{{ message }}</p>
+      <button class="home-screen__retry" type="button" (click)="workoutsStore.loadWorkouts()">Retry</button>
+    } @else if (lastWorkout === null) {
+      <p class="home-screen__status">You haven't worked out yet. Start today!</p>
+    } @else {
+      <p class="home-screen__section-label">Your last workout</p>
+      <ul class="home-screen__workout-list">
+        <li class="workout-card">
+          <div class="workout-card__header">
+            <div>
+              <p class="workout-card__date">{{ lastWorkout.workoutDate }}</p>
+              <h3 class="workout-card__title">{{ lastWorkout.title }}</h3>
+            </div>
+            @if (lastWorkout.workoutType) {
+              <span class="workout-card__type">{{ lastWorkout.workoutType }}</span>
+            }
+          </div>
+
+          <div class="workout-card__meta">
+            @if (lastWorkout.location) {
+              <span>{{ lastWorkout.location }}</span>
+            }
+            @if (lastWorkout.durationInMinutes) {
+              <span>{{ lastWorkout.durationInMinutes }} min</span>
+            }
+            <span>
+              {{ lastWorkout.exercises.length }} exercise{{ lastWorkout.exercises.length === 1 ? '' : 's' }}
+            </span>
+          </div>
+
+          <div class="workout-card__exercises">
+            @for (workoutExercise of lastWorkout.exercises; track workoutExercise.id) {
+              <div class="workout-card__exercise">
+                <h4>{{ workoutExercise.exercise.name }}</h4>
+                <div class="workout-card__sets">
+                  @for (set of workoutExercise.sets; track set.id) {
+                    <span class="workout-card__set">
+                      <span class="workout-card__set-number">Set {{ set.setNumber }}</span>
+                      @if (set.reps !== null) {
+                        <span>{{ set.reps }} reps</span>
+                      }
+                      @if (set.weight !== null) {
+                        <span>{{ set.weight }} kg</span>
+                      }
+                      @if (set.durationInSeconds !== null) {
+                        <span>{{ set.durationInSeconds }} sec</span>
+                      }
+                      @if (set.distanceInMeters !== null) {
+                        <span>{{ set.distanceInMeters }} m</span>
+                      }
+                    </span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </li>
+      </ul>
+    }
+    <button class="home-screen__workouts-link" type="button" (click)="goToWorkouts()">
+      <span>Go to Workouts</span>
+      <span aria-hidden="true">&gt;</span>
+    </button>
   </section>
 
 </main>
