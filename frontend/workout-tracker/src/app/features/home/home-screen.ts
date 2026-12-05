@@ -1,6 +1,4 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { ExerciseListComponent } from '../exercises/pages/exercise-list/exercise-list';
-import { WorkoutCreate } from '../workouts/pages/workout-create/workout-create';
 import { WorkoutsStore } from '../workouts/data-access/workouts.store';
 import { Router } from '@angular/router';
 import { WorkoutSession } from '../workouts/models/workout-session.model';
@@ -9,7 +7,7 @@ import { WorkoutSession } from '../workouts/models/workout-session.model';
   selector: 'app-home-screen',
   templateUrl: './home-screen.html',
   styleUrls: ['./home-screen.scss'],
-  imports: [ExerciseListComponent, WorkoutCreate],
+  imports: [],
 })
 export class HomeScreen implements OnInit {
   workoutsStore = inject(WorkoutsStore);

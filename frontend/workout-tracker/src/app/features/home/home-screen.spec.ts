@@ -12,7 +12,6 @@ describe('HomeScreen', () => {
     const fixture = TestBed.createComponent(HomeScreen);
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.textContent).toContain('WorkoutTracker');
     expect(compiled.textContent).toContain('Welcome to the workout tracker');
   });
 });
