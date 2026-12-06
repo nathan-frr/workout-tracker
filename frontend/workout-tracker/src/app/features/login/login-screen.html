@@ -22,7 +22,19 @@
                     placeholder="you@example.com"
                     autocomplete="email"
                     formControlName="email"
+                    [class.input-invalid]="loginForm.controls.email.invalid && loginForm.controls.email.touched"
+                    [attr.aria-invalid]="loginForm.controls.email.invalid && loginForm.controls.email.touched"
+                    [attr.aria-describedby]="loginForm.controls.email.invalid && loginForm.controls.email.touched ? 'email-error' : null"
                 />
+                @if (loginForm.controls.email.invalid && loginForm.controls.email.touched) {
+                    <small class="login-form__field-error" id="email-error">
+                        @if (loginForm.controls.email.hasError('required')) {
+                            Please enter your email address.
+                        } @else if (loginForm.controls.email.hasError('email')) {
+                            Please enter a valid email address.
+                        }
+                    </small>
+                }
             </div>
 
             <div class="login-form__field">
@@ -33,7 +45,13 @@
                     placeholder="Enter your password"
                     autocomplete="current-password"
                     formControlName="password"
+                    [class.input-invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched"
+                    [attr.aria-invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched"
+                    [attr.aria-describedby]="loginForm.controls.password.invalid && loginForm.controls.password.touched ? 'password-error' : null"
                 />
+                @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+                    <small class="login-form__field-error" id="password-error">Please enter your password.</small>
+                }
             </div>
 
             <button

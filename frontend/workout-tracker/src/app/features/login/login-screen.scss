@@ -99,6 +99,15 @@
   outline: 0;
 }
 
+.login-form input.input-invalid {
+  border-color: var(--color-error);
+}
+
+.login-form__field-error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
 .login-form__submit {
   width: 100%;
   margin-top: 0.5rem;

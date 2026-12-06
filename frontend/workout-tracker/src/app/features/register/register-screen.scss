@@ -105,6 +105,22 @@
   outline: 0;
 }
 
+.register-form input.input-invalid {
+  border-color: var(--color-error);
+}
+
+.register-form__field-error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
+.register-form__field-errors {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
 .register-form__submit {
   width: 100%;
   margin-top: 0.5rem;

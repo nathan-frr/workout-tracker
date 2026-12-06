@@ -46,10 +46,23 @@
                     placeholder="you@example.com"
                     autocomplete="email"
                     formControlName="email"
+                    [class.input-invalid]="registerForm.controls.email.invalid && registerForm.controls.email.touched"
+                    [attr.aria-invalid]="registerForm.controls.email.invalid && registerForm.controls.email.touched"
+                    [attr.aria-describedby]="registerForm.controls.email.invalid && registerForm.controls.email.touched ? 'email-error' : null"
                 />
+                @if (registerForm.controls.email.invalid && registerForm.controls.email.touched) {
+                    <small class="register-form__field-error" id="email-error">
+                        @if (registerForm.controls.email.hasError('required')) {
+                            Please enter your email address.
+                        } @else if (registerForm.controls.email.hasError('email')) {
+                            Please enter a valid email address.
+                        }
+                    </small>
+                }
             </div>
 
             <div class="register-form__field">
+                @let passwordControl = registerForm.controls.password;
                 <label for="password">Password</label>
                 <input
                     id="password"
@@ -57,7 +70,30 @@
                     placeholder="Create a password"
                     autocomplete="new-password"
                     formControlName="password"
+                    [class.input-invalid]="passwordControl.invalid && passwordControl.touched"
+                    [attr.aria-invalid]="passwordControl.invalid && passwordControl.touched"
+                    [attr.aria-describedby]="passwordControl.invalid && passwordControl.touched ? 'password-error' : null"
                 />
+                @if (passwordControl.invalid && passwordControl.touched) {
+                    @if (passwordControl.hasError('required')) {
+                        <small class="register-form__field-error" id="password-error">Please enter your password.</small>
+                    } @else {
+                        <div class="register-form__field-errors" id="password-error">
+                            @if (passwordControl.hasError('minlength')) {
+                                <span>Use at least 8 characters.</span>
+                            }
+                            @if (passwordControl.hasError('uppercase')) {
+                                <span>Include an uppercase letter.</span>
+                            }
+                            @if (passwordControl.hasError('lowercase')) {
+                                <span>Include a lowercase letter.</span>
+                            }
+                            @if (passwordControl.hasError('digit')) {
+                                <span>Include a number.</span>
+                            }
+                        </div>
+                    }
+                }
             </div>
 
             <button class="button-primary register-form__submit" type="submit">

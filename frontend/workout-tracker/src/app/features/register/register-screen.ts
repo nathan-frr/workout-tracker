@@ -1,10 +1,25 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { AuthService } from '../../shared/auth/auth.service';
 import { Router } from '@angular/router';
 import { RegisterForm } from './register-form';
 import { RegisterRequest } from '../../shared/auth/models/auth-response.model';
 import { HttpErrorResponse } from '@angular/common/http';
+
+const uppercasePasswordValidator: ValidatorFn = control => {
+  const value = control.value;
+  return !value || /[A-Z]/.test(value) ? null : { uppercase: true };
+};
+
+const lowercasePasswordValidator: ValidatorFn = control => {
+  const value = control.value;
+  return !value || /[a-z]/.test(value) ? null : { lowercase: true };
+};
+
+const digitPasswordValidator: ValidatorFn = control => {
+  const value = control.value;
+  return !value || /\d/.test(value) ? null : { digit: true };
+};
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -21,8 +36,14 @@ export class RegisterScreen {
   error = signal<string | null>(null);
 
   registerForm: RegisterForm = this.fb.group({
-    email: this.fb.nonNullable.control('', Validators.required),
-    password: this.fb.nonNullable.control('', Validators.required),
+    email: this.fb.nonNullable.control('', [Validators.required, Validators.email]),
+    password: this.fb.nonNullable.control('', [
+      Validators.required,
+      Validators.minLength(8),
+      uppercasePasswordValidator,
+      lowercasePasswordValidator,
+      digitPasswordValidator,
+    ]),
     firstName: this.fb.control(''),
     lastName: this.fb.control('')
   })

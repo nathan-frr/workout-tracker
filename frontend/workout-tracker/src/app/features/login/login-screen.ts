@@ -22,7 +22,7 @@ export class LoginScreen {
   rememberMe = signal(true);
 
   loginForm: LoginForm = this.fb.group({
-    email: this.fb.nonNullable.control('', Validators.required),
+    email: this.fb.nonNullable.control('', [Validators.required, Validators.email]),
     password: this.fb.nonNullable.control('', Validators.required),
     rememberMe: this.fb.nonNullable.control(true)
   })
