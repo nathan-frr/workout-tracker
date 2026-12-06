@@ -64,5 +64,9 @@
       <span aria-hidden="true">+</span>
       Add set
     </button>
+    
+    @if (sets.invalid && sets.touched && !sets.controls.length) {
+        <small class="exercise-editor__field-error" id="exercise-error">Please add at least one set</small>
+    }
   </form>
 </section>

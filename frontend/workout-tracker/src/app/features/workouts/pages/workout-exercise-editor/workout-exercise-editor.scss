@@ -67,6 +67,11 @@
 	transform: translateY(-1px);
 }
 
+.exercise-editor__field-error {
+	color: var(--color-error);
+	font-size: 0.875rem;
+}
+
 .set-row {
 	position: relative;
 	display: grid;

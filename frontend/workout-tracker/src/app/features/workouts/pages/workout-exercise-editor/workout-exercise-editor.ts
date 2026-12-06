@@ -23,12 +23,16 @@ const decimalPlacesValidator: ValidatorFn = control => {
   styleUrl: './workout-exercise-editor.scss',
   templateUrl: './workout-exercise-editor.html',
 })
-export class WorkoutExerciseEditor {
+export class WorkoutExerciseEditor implements OnInit {
   exercise = input.required<Exercise>();
   exerciseForm = input.required<WorkoutExerciseForm>();
   deleteExercise = output();
 
   private fb = inject(FormBuilder);
+
+  ngOnInit(): void {
+    this.addSet();
+  }
 
   get sets(): WorkoutExerciseForm['controls']['sets'] {
     return this.exerciseForm().controls.sets;
