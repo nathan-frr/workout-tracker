@@ -6,9 +6,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Exercise } from '../../models/exercise.model';
+import { LucideInfo } from '@lucide/angular';
 
 @Component({
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule, LucideInfo],
   selector: 'exercise-browser',
   styleUrl: './exercise-browser.scss',
   templateUrl: './exercise-browser.html',

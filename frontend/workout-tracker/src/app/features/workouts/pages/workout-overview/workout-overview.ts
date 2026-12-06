@@ -1,9 +1,10 @@
 import { Component, ElementRef, inject, OnInit, viewChild } from '@angular/core';
 import { WorkoutsStore } from '../../data-access/workouts.store';
 import { Router } from '@angular/router';
+import { LucideTrash } from '@lucide/angular';
 
 @Component({
-  imports: [],
+  imports: [LucideTrash],
   selector: 'workout-overview',
   styleUrl: './workout-overview.scss',
   templateUrl: './workout-overview.html',

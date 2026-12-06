@@ -61,10 +61,7 @@
                   [attr.aria-label]="'View details for ' + exercise.name"
                   (click)="viewDetails.emit()"
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 11v5m0-8h.01"></path>
-                  </svg>
+                  <svg lucideInfo></svg>
                 </button>
                 <button class="button-primary" type="button" (click)="addExercise.emit(exercise)">
                   <span aria-hidden="true">+</span>

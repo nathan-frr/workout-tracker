@@ -100,11 +100,6 @@ h1 {
 	transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.workout-card__delete svg {
-	width: 1.25rem;
-	height: 1.25rem;
-}
-
 .workout-card__delete:hover {
 	border-color: color-mix(in srgb, var(--color-error) 24%, transparent);
 	background: var(--color-error-bg);
