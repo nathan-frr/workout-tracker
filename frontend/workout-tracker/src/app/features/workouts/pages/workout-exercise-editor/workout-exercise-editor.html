@@ -1,10 +1,29 @@
 <section class="exercise-editor">
-  <p>{{exercise().name}}</p>
+  <header class="exercise-editor__header">
+    <h2>{{ exercise().name }}</h2>
+    <button
+      class="exercise-editor__delete"
+      type="button"
+      aria-label="Delete {{ exercise().name }}"
+      (click)="delete()"
+    >
+      <svg lucideTrash aria-hidden="true"></svg>
+    </button>
+  </header>
   <form [formGroup]="exerciseForm()">
     <div formArrayName="sets">
       @for (set of sets.controls; track $index; let i = $index) {
         <fieldset class="set-row" [formGroupName]="i">
           <legend>Set {{ i + 1 }}</legend>
+
+          <button
+            class="set-row__remove"
+            type="button"
+            aria-label="Remove set {{ i + 1 }}"
+            (click)="deleteSet(set)"
+          >
+            Remove
+          </button>
 
           @for (metric of metrics; track metric) {
             @let metricControl = set.controls[metric];

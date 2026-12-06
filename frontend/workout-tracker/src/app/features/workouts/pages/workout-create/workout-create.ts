@@ -83,6 +83,18 @@ export class WorkoutCreate {
     )!;
   }
 
+  onDeleteExercise(form: WorkoutExerciseForm): void {
+    const exerciseOrder = form.controls.order.value;
+    this.exercises.removeAt(exerciseOrder - 1);
+
+    for (let exerciseForm of this.exercises.controls) {
+      if (exerciseForm.controls.order.value > exerciseOrder) {
+        const currentOrder = exerciseForm.controls.order.value;
+        exerciseForm.controls.order.setValue(currentOrder - 1);
+      }
+    }
+  }
+
   saveWorkout(): void {
     if (this.workoutForm.invalid) {
       this.workoutForm.markAllAsTouched();

@@ -1,8 +1,9 @@
-import { Component, inject, input, OnInit } from '@angular/core';
+import { Component, inject, input, OnInit, output } from '@angular/core';
 import { FormBuilder, ValidatorFn, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Exercise } from '../../../exercises/models/exercise.model';
 import { TRACKING_MODE_FIELDS, TrackingField } from '../../../exercises/models/tracking-mode';
 import { SetForm, WorkoutExerciseForm } from '../../models/workout-form';
+import { LucideTrash } from '@lucide/angular';
 
 const integerValidator: ValidatorFn = control =>
   control.value === null || Number.isInteger(control.value)
@@ -17,7 +18,7 @@ const decimalPlacesValidator: ValidatorFn = control => {
 };
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, LucideTrash],
   selector: 'workout-exercise-editor',
   styleUrl: './workout-exercise-editor.scss',
   templateUrl: './workout-exercise-editor.html',
@@ -25,6 +26,7 @@ const decimalPlacesValidator: ValidatorFn = control => {
 export class WorkoutExerciseEditor {
   exercise = input.required<Exercise>();
   exerciseForm = input.required<WorkoutExerciseForm>();
+  deleteExercise = output();
 
   private fb = inject(FormBuilder);
 
@@ -42,6 +44,23 @@ export class WorkoutExerciseEditor {
 
   addSet(): void {
     this.sets.push(this.createSetForm());
+  }
+
+  delete(): void {
+    this.deleteExercise.emit();
+  }
+
+  deleteSet(set: SetForm): void {
+    const setOrder = set.controls.setNumber.value;
+    this.sets.removeAt(setOrder - 1);
+
+    for (let setForm of this.sets.controls) {
+      if (setForm.controls.setNumber.value > setOrder) {
+        const currentOrder = setForm.controls.setNumber.value;
+        setForm.controls.setNumber.setValue(currentOrder - 1);
+      }
+    }
+
   }
 
   createSetForm(): SetForm {

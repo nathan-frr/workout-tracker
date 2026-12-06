@@ -71,6 +71,7 @@
         <workout-exercise-editor
         [exercise]="getExercise(exerciseGroup)"
         [exerciseForm]="exerciseGroup"
+        (deleteExercise)="onDeleteExercise(exerciseGroup)"
         />
     }
     

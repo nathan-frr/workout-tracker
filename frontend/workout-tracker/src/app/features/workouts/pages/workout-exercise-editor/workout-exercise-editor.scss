@@ -11,14 +11,46 @@
 	box-shadow: var(--shadow-card);
 }
 
-.exercise-editor > p {
-	margin: 0;
+.exercise-editor__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
 	padding-bottom: 0.85rem;
 	border-bottom: 1px solid var(--color-border);
+}
+
+.exercise-editor__header h2 {
+	margin: 0;
 	color: var(--green-900);
 	font-size: 1.25rem;
 	font-weight: 750;
 	letter-spacing: 0.01em;
+}
+
+.exercise-editor__delete {
+	display: grid;
+	width: var(--control-height);
+	min-width: var(--control-height);
+	min-height: var(--control-height);
+	place-items: center;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--radius-md);
+	background: transparent;
+	color: var(--color-text-muted);
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.exercise-editor__delete:hover {
+	border-color: color-mix(in srgb, var(--color-error) 24%, transparent);
+	background: var(--color-error-bg);
+	color: var(--color-error);
+}
+
+.exercise-editor__delete:active {
+	background: color-mix(in srgb, var(--color-error-bg) 80%, var(--color-error));
 }
 
 .exercise-editor form {
@@ -36,14 +68,40 @@
 }
 
 .set-row {
+	position: relative;
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
 	gap: 0.85rem;
 	margin: 0 0 0.85rem;
-	padding: 1rem;
+	padding: 2rem 1rem 1rem;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-md);
 	background: var(--color-surface-subtle);
+}
+
+.set-row__remove {
+	position: absolute;
+	top: 0.35rem;
+	right: 0.5rem;
+	min-height: 2rem;
+	padding: 0 0.5rem;
+	border: 1px solid transparent;
+	border-radius: var(--radius-sm);
+	background: transparent;
+	color: var(--color-text-muted);
+	cursor: pointer;
+	font-size: 0.8rem;
+	font-weight: 600;
+	transition: background-color 160ms ease, color 160ms ease;
+}
+
+.set-row__remove:hover {
+	background: var(--color-error-bg);
+	color: var(--color-error);
+}
+
+.set-row__remove:active {
+	background: color-mix(in srgb, var(--color-error-bg) 80%, var(--color-error));
 }
 
 legend {
