@@ -16,46 +16,49 @@
         <fieldset class="set-row" [formGroupName]="i">
           <legend>Set {{ i + 1 }}</legend>
 
-          <button
-            class="set-row__remove"
-            type="button"
-            aria-label="Remove set {{ i + 1 }}"
-            (click)="deleteSet(set)"
-          >
-            Remove
-          </button>
-
-          @for (metric of metrics; track metric) {
-            @let metricControl = set.controls[metric];
-            <div class="metric-field">
-              <label [for]="'set-' + (i + 1) + '-' + metric">{{ metric }}</label>
-              <input
-                [id]="'set-' + (i + 1) + '-' + metric"
-                type="number"
-                [formControlName]="metric"
-                min="0"
-                [attr.step]="isIntegerMetric(metric) ? '1' : '0.01'"
-                [class.input-invalid]="metricControl.invalid && metricControl.touched"
-                [attr.aria-invalid]="metricControl.invalid && metricControl.touched"
-                [attr.aria-describedby]="metricControl.invalid && metricControl.touched ? 'set-' + (i + 1) + '-' + metric + '-error' : null"
-                (wheel)="$event.preventDefault()"
-              />
-              @if (metricControl.invalid && metricControl.touched) {
-                <small class="metric-field__error" [id]="'set-' + (i + 1) + '-' + metric + '-error'">
-                  @if (metricControl.hasError('required')) {
-                    Please enter a value.
-                  } @else if (metricControl.hasError('min')) {
-                    Value must be 0 or greater.
-                  } @else if (metricControl.hasError('integer')) {
-                    Please enter a whole number.
-                  } @else if (metricControl.hasError('decimalPlaces')) {
-                    Use at most 2 decimal places.
+          <div class="set-row__content">
+            <div class="set-row__fields">
+              @for (metric of metrics; track metric) {
+                @let metricControl = set.controls[metric];
+                <div class="metric-field">
+                  <label [for]="'set-' + (i + 1) + '-' + metric">{{ metric }}</label>
+                  <input
+                    [id]="'set-' + (i + 1) + '-' + metric"
+                    type="number"
+                    [formControlName]="metric"
+                    min="0"
+                    [attr.step]="isIntegerMetric(metric) ? '1' : '0.01'"
+                    [class.input-invalid]="metricControl.invalid && metricControl.touched"
+                    [attr.aria-invalid]="metricControl.invalid && metricControl.touched"
+                    [attr.aria-describedby]="metricControl.invalid && metricControl.touched ? 'set-' + (i + 1) + '-' + metric + '-error' : null"
+                    (wheel)="$event.preventDefault()"
+                  />
+                  @if (metricControl.invalid && metricControl.touched) {
+                    <small class="metric-field__error" [id]="'set-' + (i + 1) + '-' + metric + '-error'">
+                      @if (metricControl.hasError('required')) {
+                        Please enter a value.
+                      } @else if (metricControl.hasError('min')) {
+                        Value must be 0 or greater.
+                      } @else if (metricControl.hasError('integer')) {
+                        Please enter a whole number.
+                      } @else if (metricControl.hasError('decimalPlaces')) {
+                        Use at most 2 decimal places.
+                      }
+                    </small>
                   }
-                </small>
+                </div>
               }
             </div>
-          }
 
+            <button
+              class="set-row__remove"
+              type="button"
+              aria-label="Remove set {{ i + 1 }}"
+              (click)="deleteSet(set)"
+            >
+                <svg lucideMinus aria-hidden="true"></svg>
+            </button>
+          </div>
         </fieldset>
       }
     </div>

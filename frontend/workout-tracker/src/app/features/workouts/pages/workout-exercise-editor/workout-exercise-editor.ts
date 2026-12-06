@@ -3,7 +3,7 @@ import { FormBuilder, ValidatorFn, Validators, ReactiveFormsModule } from '@angu
 import { Exercise } from '../../../exercises/models/exercise.model';
 import { TRACKING_MODE_FIELDS, TrackingField } from '../../../exercises/models/tracking-mode';
 import { SetForm, WorkoutExerciseForm } from '../../models/workout-form';
-import { LucideTrash } from '@lucide/angular';
+import { LucideMinus, LucideTrash } from '@lucide/angular';
 
 const integerValidator: ValidatorFn = control =>
   control.value === null || Number.isInteger(control.value)
@@ -18,7 +18,7 @@ const decimalPlacesValidator: ValidatorFn = control => {
 };
 
 @Component({
-  imports: [ReactiveFormsModule, LucideTrash],
+  imports: [ReactiveFormsModule, LucideMinus, LucideTrash],
   selector: 'workout-exercise-editor',
   styleUrl: './workout-exercise-editor.scss',
   templateUrl: './workout-exercise-editor.html',
