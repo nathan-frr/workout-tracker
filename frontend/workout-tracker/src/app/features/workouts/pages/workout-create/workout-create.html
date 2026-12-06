@@ -2,12 +2,20 @@
     <h1>New workout</h1>
 
   <form [formGroup]="workoutForm">
-    <input 
-        type="string" 
-        id="title" 
-        placeholder="Title*" 
-        formControlName="title"
-    />
+    <div class="workout-create__field">
+        <input
+            type="string"
+            id="title"
+            placeholder="Title*"
+            formControlName="title"
+            [class.input-invalid]="workoutForm.controls.title.invalid && workoutForm.controls.title.touched"
+            [attr.aria-invalid]="workoutForm.controls.title.invalid && workoutForm.controls.title.touched"
+            [attr.aria-describedby]="workoutForm.controls.title.invalid && workoutForm.controls.title.touched ? 'title-error' : null"
+        />
+        @if (workoutForm.controls.title.invalid && workoutForm.controls.title.touched) {
+            <small class="workout-create__field-error" id="title-error">Please enter a title</small>
+        }
+    </div>
     <input 
         type="date" 
         id="workout-date" 
@@ -70,6 +78,10 @@
         <span aria-hidden="true">+</span>
         Add exercise
     </button>
+    
+    @if (workoutForm.controls.exercises.invalid && workoutForm.controls.exercises.touched && !workoutForm.controls.exercises.controls.length) {
+        <small class="workout-create__field-error" id="exercise-error">Please add at least one exercise</small>
+    }
     
     </form>
         <div class="workout-create__actions">

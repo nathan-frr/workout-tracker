@@ -81,6 +81,15 @@ input:focus {
 	box-shadow: var(--focus-ring);
 }
 
+input.input-invalid {
+	border-color: var(--color-error);
+}
+
+.metric-field__error {
+	color: var(--color-error);
+	font-size: 0.875rem;
+}
+
 .exercise-editor__add-set {
 	display: inline-flex;
 	min-height: var(--control-height);

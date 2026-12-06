@@ -1,9 +1,20 @@
 import { Component, inject, input, OnInit } from '@angular/core';
-import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ValidatorFn, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Exercise } from '../../../exercises/models/exercise.model';
 import { TRACKING_MODE_FIELDS, TrackingField } from '../../../exercises/models/tracking-mode';
 import { SetForm, WorkoutExerciseForm } from '../../models/workout-form';
 
+const integerValidator: ValidatorFn = control =>
+  control.value === null || Number.isInteger(control.value)
+    ? null
+    : { integer: true };
+
+const decimalPlacesValidator: ValidatorFn = control => {
+  const value = control.value;
+  const decimalPlaces = value === null ? 0 : String(value).split('.')[1]?.length ?? 0;
+
+  return decimalPlaces <= 2 ? null : { decimalPlaces: true };
+};
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -25,6 +36,10 @@ export class WorkoutExerciseEditor {
     return TRACKING_MODE_FIELDS[this.exercise().trackingMode];
   }
 
+  isIntegerMetric(metric: TrackingField): boolean {
+    return metric === 'reps' || metric === 'durationInSeconds';
+  }
+
   addSet(): void {
     this.sets.push(this.createSetForm());
   }
@@ -32,7 +47,11 @@ export class WorkoutExerciseEditor {
   createSetForm(): SetForm {
     const fields = TRACKING_MODE_FIELDS[this.exercise().trackingMode];
     const validatorsFor = (field: TrackingField) => fields.includes(field)
-      ? [Validators.required, Validators.min(0)]
+      ? [
+          Validators.required,
+          Validators.min(0),
+          ...(this.isIntegerMetric(field) ? [integerValidator] : [decimalPlacesValidator]),
+        ]
       : [];
 
     return this.fb.group({

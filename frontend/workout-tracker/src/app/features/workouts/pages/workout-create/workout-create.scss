@@ -122,6 +122,20 @@ input:focus {
 	outline: 0;
 }
 
+input.input-invalid {
+	border-color: var(--color-error);
+}
+
+.workout-create__field {
+	display: grid;
+	gap: 0.35rem;
+}
+
+.workout-create__field-error {
+	color: var(--color-error);
+	font-size: 0.875rem;
+}
+
 .workout-type-selector {
 	display: flex;
 	flex-wrap: wrap;
