@@ -100,8 +100,4 @@ export class WorkoutCreate {
       }
     })
   }
-
-  log() {
-    console.log(this.workoutForm.getRawValue())
-  }
 }

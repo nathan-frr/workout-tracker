@@ -97,23 +97,6 @@ h1 {
 	gap: 0.75rem;
 }
 
-.workout-create__log {
-	min-height: var(--control-height);
-	padding: 0 1rem;
-	border: 1px solid var(--color-border-strong);
-	border-radius: var(--radius-md);
-	background: var(--color-surface);
-	color: var(--color-text-secondary);
-	cursor: pointer;
-	font-weight: 700;
-}
-
-.workout-create__log:hover {
-	border-color: var(--green-700);
-	background: var(--color-primary-soft);
-	color: var(--color-primary-soft-text);
-}
-
 .workout-create__save {
 	min-width: 9rem;
 }
