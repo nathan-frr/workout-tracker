@@ -4,13 +4,9 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 using Npgsql;
-
-using WorkoutTracker.Infrastructure.Data;
-
 namespace WorkoutTracker.IntegrationTests;
 
 public sealed class WorkoutTrackerApiFixture : IAsyncLifetime
@@ -57,10 +53,6 @@ public sealed class WorkoutTrackerApiFixture : IAsyncLifetime
 
     public async Task InitializeAsync()
     {
-        await using var scope = Factory.Services.CreateAsyncScope();
-        var context = scope.ServiceProvider.GetRequiredService<WorkoutTrackerDbContext>();
-        await context.Database.MigrateAsync();
-
         await RefreshCsrfTokenAsync();
 
         using var response = await Client.PostAsJsonAsync(
