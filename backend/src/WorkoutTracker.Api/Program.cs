@@ -59,16 +59,17 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+await using (var scope = app.Services.CreateAsyncScope())
 {
-    await using var scope = app.Services.CreateAsyncScope();
-
     var initializer = scope.ServiceProvider
         .GetRequiredService<WorkoutTrackerDbContextInitializer>();
 
     await initializer.InitializeAsync();
     await initializer.SeedAsync();
+}
 
+if (app.Environment.IsDevelopment())
+{
     app.MapOpenApi();
     app.UseSwagger();
     app.UseSwaggerUI();
