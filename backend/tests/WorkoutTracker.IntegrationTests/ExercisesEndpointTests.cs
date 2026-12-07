@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -153,6 +154,28 @@ public sealed class ExercisesEndpointTests(WorkoutTrackerApiFixture fixture) : I
         using var response = await fixture.Client.GetAsync($"/api/exercises/{Guid.NewGuid()}");
 
         Assert.Equal(System.Net.HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Register_WithoutAntiforgeryToken_ReturnsBadRequest()
+    {
+        using var client = fixture.Factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            HandleCookies = false,
+            BaseAddress = new Uri("https://localhost")
+        });
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/auth/register",
+            new
+            {
+                Email = $"integration-{Guid.NewGuid():N}@example.test",
+                Password = "TestPassword1",
+                FirstName = "Integration",
+                LastName = "Test"
+            });
+
+        Assert.Equal(System.Net.HttpStatusCode.BadRequest, response.StatusCode);
     }
 
     [Fact]

@@ -4,12 +4,27 @@ using WorkoutTracker.Application.Services.Exercises;
 using WorkoutTracker.Application.Services.Workouts;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Mvc;
 
 using WorkoutTracker.Infrastructure.Identity;
 
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+
+    options.Cookie.Name = "WorkoutTracker.Antiforgery";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+    options.Cookie.SameSite = builder.Environment.IsDevelopment()
+        ? SameSiteMode.Lax
+        : SameSiteMode.None;
+});
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
@@ -62,9 +77,13 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.Name = "WorkoutTracker.Auth";
     options.Cookie.HttpOnly = true;
 
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
 
-    options.Cookie.SameSite = SameSiteMode.None;
+    options.Cookie.SameSite = builder.Environment.IsDevelopment()
+        ? SameSiteMode.Lax
+        : SameSiteMode.None;
 
     options.ExpireTimeSpan = TimeSpan.FromDays(10);
     options.SlidingExpiration = true;
@@ -75,7 +94,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddHealthChecks();
 
 builder.Services
-    .AddControllers()
+    .AddControllersWithViews(options =>
+        options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()))
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.Converters.Add(
             new JsonStringEnumConverter()));

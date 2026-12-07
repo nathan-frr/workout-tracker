@@ -4,12 +4,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, of, tap } from 'rxjs';
 
 import {AuthResponse, LoginRequest, RegisterRequest} from './models/auth-response.model';
+import { CsrfService } from './csrf.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
     private readonly http = inject(HttpClient);
+    private readonly csrfService = inject(CsrfService);
 
     private readonly currentUserState = signal<AuthResponse | null>(null);
     private currentUserLoaded = false;
@@ -25,8 +27,9 @@ export class AuthService {
                 tap(user => {
                     this.currentUserState.set(user);
                     this.currentUserLoaded = true;
+                    this.csrfService.clearToken();
                 })
-        );
+            );
     }
 
     register(request: RegisterRequest): Observable<AuthResponse> {
@@ -36,6 +39,7 @@ export class AuthService {
                 tap(user => {
                     this.currentUserState.set(user);
                     this.currentUserLoaded = true;
+                    this.csrfService.clearToken();
                 })
             );
     }
@@ -47,6 +51,7 @@ export class AuthService {
                 tap(() => {
                     this.currentUserState.set(null);
                     this.currentUserLoaded = true;
+                    this.csrfService.clearToken();
                 })
             );
     }

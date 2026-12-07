@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Antiforgery;
 
 using WorkoutTracker.Api.Models.Auth;
 using WorkoutTracker.Infrastructure.Identity;
@@ -18,6 +19,16 @@ public class AuthController(
 {
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
+
+    [HttpGet("csrf-token")]
+    [AllowAnonymous]
+    public IActionResult GetCsrfToken(
+    [FromServices] IAntiforgery antiforgery)
+    {
+        var tokens = antiforgery.GetAndStoreTokens(HttpContext);
+
+        return Ok(new { requestToken = tokens.RequestToken });
+    }
 
     [HttpPost("register")]
     [AllowAnonymous]

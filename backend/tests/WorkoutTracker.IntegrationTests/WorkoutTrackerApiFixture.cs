@@ -54,6 +54,8 @@ public sealed class WorkoutTrackerApiFixture : IAsyncLifetime
         var context = scope.ServiceProvider.GetRequiredService<WorkoutTrackerDbContext>();
         await context.Database.MigrateAsync();
 
+        await RefreshCsrfTokenAsync();
+
         using var response = await Client.PostAsJsonAsync(
             "/api/auth/register",
             new
@@ -64,6 +66,18 @@ public sealed class WorkoutTrackerApiFixture : IAsyncLifetime
                 LastName = "Test"
             });
         response.EnsureSuccessStatusCode();
+        await RefreshCsrfTokenAsync();
+    }
+
+    private async Task RefreshCsrfTokenAsync()
+    {
+        using var tokenResponse = await Client.GetAsync("/api/auth/csrf-token");
+        tokenResponse.EnsureSuccessStatusCode();
+        var csrfToken = await tokenResponse.Content.ReadFromJsonAsync<CsrfTokenResponse>()
+            ?? throw new InvalidOperationException("The antiforgery token endpoint returned an empty response.");
+
+        Client.DefaultRequestHeaders.Remove("X-CSRF-TOKEN");
+        Client.DefaultRequestHeaders.Add("X-CSRF-TOKEN", csrfToken.RequestToken);
     }
 
     public async Task DisposeAsync()
@@ -71,6 +85,8 @@ public sealed class WorkoutTrackerApiFixture : IAsyncLifetime
         Client.Dispose();
         await Factory.DisposeAsync();
     }
+
+    private sealed record CsrfTokenResponse(string RequestToken);
 
     public sealed class WorkoutTrackerApiFactory(string connectionString) : WebApplicationFactory<Program>
     {
