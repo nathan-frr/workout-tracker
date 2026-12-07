@@ -40,6 +40,11 @@ public sealed class WorkoutTrackerApiFixture : IAsyncLifetime
             HandleCookies = true,
             BaseAddress = new Uri("https://localhost")
         });
+        SecondClient = Factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            HandleCookies = true,
+            BaseAddress = new Uri("https://localhost")
+        });
     }
 
     public string ConnectionString { get; }
@@ -47,6 +52,8 @@ public sealed class WorkoutTrackerApiFixture : IAsyncLifetime
     public WorkoutTrackerApiFactory Factory { get; }
 
     public HttpClient Client { get; }
+
+    public HttpClient SecondClient { get; }
 
     public async Task InitializeAsync()
     {
@@ -67,22 +74,41 @@ public sealed class WorkoutTrackerApiFixture : IAsyncLifetime
             });
         response.EnsureSuccessStatusCode();
         await RefreshCsrfTokenAsync();
+
+        await RefreshCsrfTokenAsync(SecondClient);
+
+        using var secondUserResponse = await SecondClient.PostAsJsonAsync(
+            "/api/auth/register",
+            new
+            {
+                Email = $"integration-{Guid.NewGuid():N}@example.test",
+                Password = "TestPassword1",
+                FirstName = "Second",
+                LastName = "User"
+            });
+
+        secondUserResponse.EnsureSuccessStatusCode();
+
+        await RefreshCsrfTokenAsync(SecondClient);
     }
 
-    private async Task RefreshCsrfTokenAsync()
+    private async Task RefreshCsrfTokenAsync(HttpClient? client = null)
     {
-        using var tokenResponse = await Client.GetAsync("/api/auth/csrf-token");
+        client ??= Client;
+
+        using var tokenResponse = await client.GetAsync("/api/auth/csrf-token");
         tokenResponse.EnsureSuccessStatusCode();
         var csrfToken = await tokenResponse.Content.ReadFromJsonAsync<CsrfTokenResponse>()
             ?? throw new InvalidOperationException("The antiforgery token endpoint returned an empty response.");
 
-        Client.DefaultRequestHeaders.Remove("X-CSRF-TOKEN");
-        Client.DefaultRequestHeaders.Add("X-CSRF-TOKEN", csrfToken.RequestToken);
+        client.DefaultRequestHeaders.Remove("X-CSRF-TOKEN");
+        client.DefaultRequestHeaders.Add("X-CSRF-TOKEN", csrfToken.RequestToken);
     }
 
     public async Task DisposeAsync()
     {
         Client.Dispose();
+        SecondClient.Dispose();
         await Factory.DisposeAsync();
     }
 
