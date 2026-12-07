@@ -10,12 +10,18 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? [];
+
+if (builder.Environment.IsDevelopment())
+{
+    allowedOrigins = [.. allowedOrigins, "http://localhost:4200"];
+}
+
 builder.Services.AddCors(options =>
     options.AddPolicy("Frontend", policy =>
-        policy.WithOrigins(
-                "http://localhost:4200",
-                "https://YOUR-FRONTEND-URL"
-            )
+        policy.WithOrigins(allowedOrigins)
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials()
