@@ -12,8 +12,35 @@ using System.Text.Json.Serialization;
 using WorkoutTracker.Api.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.DataProtection;
+using Azure.Core;
+using Azure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var azureDataProtectionEnabled = builder.Configuration
+    .GetValue<bool>("DataProtection:Azure:Enabled");
+
+var dataProtection = builder.Services
+    .AddDataProtection()
+    .SetApplicationName("WorkoutTracker");
+
+if (azureDataProtectionEnabled)
+{
+    var blobUri = builder.Configuration["DataProtection:Azure:BlobUri"]
+        ?? throw new InvalidOperationException("Data Protection BlobUri is not configured.");
+
+    var keyIdentifier = builder.Configuration["DataProtection:Azure:KeyIdentifier"]
+        ?? throw new InvalidOperationException("Data Protection KeyIdentifier is not configured.");
+
+    TokenCredential credential = builder.Environment.IsProduction()
+    ? new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned)
+    : new DefaultAzureCredential();
+
+    dataProtection
+        .PersistKeysToAzureBlobStorage(new Uri(blobUri), credential)
+        .ProtectKeysWithAzureKeyVault(new Uri(keyIdentifier), credential);
+}
 
 builder.Services.AddAntiforgery(options =>
 {
