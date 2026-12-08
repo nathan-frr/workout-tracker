@@ -1,6 +1,10 @@
 # Build
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
+# Install EF Core CLI for generating migration bundles.
+RUN dotnet tool install --global dotnet-ef --version 10.0.13
+ENV PATH="${PATH}:/root/.dotnet/tools"
+
 WORKDIR /src
 
 # Copy project files first, so NuGet restore can be cached.
@@ -20,6 +24,9 @@ COPY backend/src/WorkoutTracker.Api/ backend/src/WorkoutTracker.Api/
 
 # Compile and publish the API.
 RUN dotnet publish backend/src/WorkoutTracker.Api/WorkoutTracker.Api.csproj --configuration Release --output /app/publish --no-restore
+
+# Generate the EF Core migration bundle.
+RUN dotnet ef migrations bundle --project backend/src/WorkoutTracker.Infrastructure/WorkoutTracker.Infrastructure.csproj --startup-project backend/src/WorkoutTracker.Api/WorkoutTracker.Api.csproj --configuration Release --output /app/publish/efbundle
 
 # Run the application
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
