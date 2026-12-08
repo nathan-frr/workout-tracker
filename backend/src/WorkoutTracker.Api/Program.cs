@@ -115,12 +115,21 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    await using var scope = app.Services.CreateAsyncScope();
+
+    var initializer = scope.ServiceProvider
+        .GetRequiredService<WorkoutTrackerDbContextInitializer>();
+
+    await initializer.InitializeAsync();
+}
+
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var initializer = scope.ServiceProvider
         .GetRequiredService<WorkoutTrackerDbContextInitializer>();
 
-    await initializer.InitializeAsync();
     await initializer.SeedAsync();
 }
 
