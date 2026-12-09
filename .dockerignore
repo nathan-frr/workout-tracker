@@ -1,0 +1,30 @@
+# Git
+.git/
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# Frontend dependencies and build output
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Environment files and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Local database data
+local-data/
+postgres-data/
+
+# Project-specific documentation
+PROJECT.md
+AGENTS.md

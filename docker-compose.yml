@@ -33,6 +33,22 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    profiles: ["container"]
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__WorkoutTracker: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-workout_tracker};Username=${POSTGRES_USER:-workout_tracker};Password=${POSTGRES_PASSWORD}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
 volumes:
   postgres_data:
   postgres_test_data:
