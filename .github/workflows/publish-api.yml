@@ -4,7 +4,7 @@ name: Publish API Docker Image
 on:
   push:
     branches:
-      - production-readiness
+      - main
   workflow_dispatch:
 
 permissions:
