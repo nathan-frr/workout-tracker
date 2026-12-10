@@ -7,9 +7,10 @@
     } @else if (error(); as message) {
       <p class="home-screen__status" role="alert">{{ message }}</p>
       <button class="home-screen__retry" type="button" (click)="workoutsStore.loadWorkouts()">Retry</button>
-    } @else if (lastWorkout === null) {
+    } @else if (workouts().length === 0) {
       <p class="home-screen__status">You haven't worked out yet. Start today!</p>
     } @else {
+      @let lastWorkout = workouts()[0];
       <p class="home-screen__section-label">Your last workout</p>
       <ul class="home-screen__workout-list">
         <li class="workout-card">

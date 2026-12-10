@@ -17,14 +17,8 @@ export class HomeScreen implements OnInit {
   readonly loading = this.workoutsStore.loading;
   readonly error = this.workoutsStore.error;
 
-  lastWorkout: WorkoutSession | null = null;
-
   ngOnInit(): void {
     this.workoutsStore.loadWorkouts();
-
-    if (this.workouts().length) {
-      this.lastWorkout = this.workouts()[0];
-    }
   }
   
   goToWorkouts(): void {

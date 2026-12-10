@@ -51,7 +51,7 @@ export class WorkoutsStore {
   createWorkout(request: CreateWorkoutRequest): Observable<WorkoutSession> {
     return this.api.createWorkout(request).pipe(
         tap(exercise => {
-            this._workouts.update(current => [...current, exercise]);
+            this._workouts.update(current => [exercise, ...current]);
         })
     );
   }
