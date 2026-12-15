@@ -52,11 +52,20 @@ export class LoginScreen {
         this.router.navigate(['']);
       },
       error: (error: HttpErrorResponse) => {
+        console.error('Login failed:', {
+          status: error.status,
+          statusText: error.statusText,
+          error: error.error,
+          url: error.url
+        });
+
         const message = typeof error.error === 'string'
           ? error.error
           : error.error?.detail;
 
-        this.error.set(message || 'Unable to sign in. Please check your details and try again.');
+        this.error.set(
+          message || `Unable to sign in (HTTP ${error.status}).`
+        );
       }
     });
   }
