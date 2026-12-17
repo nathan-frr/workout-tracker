@@ -42,9 +42,9 @@ export const routes: Routes = [
 		component: ProfileScreen,
     	canActivate: [authGuard]
 	},
-	{
-		path: '**',
-		redirectTo: '',
-		pathMatch: 'full'
-	}
+	// {
+	// 	path: '**',
+	// 	redirectTo: '',
+	// 	pathMatch: 'full'
+	// }
 ];
